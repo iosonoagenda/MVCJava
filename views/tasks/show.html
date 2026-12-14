@@ -1,0 +1,21 @@
+{{> header}}
+<div class="narrow">
+  <p class="eyebrow">Attività #{{task.id}}</p>
+  <h1>{{task.title}}</h1>
+  <p>
+    Stato:
+    {{#if task.done}}<span class="badge done">Completata</span>
+    {{else}}<span class="badge">Da fare</span>{{/if}}
+  </p>
+  <p class="muted">Creata il {{task.createdAtLabel}}</p>
+  <div class="actions">
+    <form method="post" action="/tasks/{{task.id}}/toggle">
+      <button class="button" type="submit">Cambia stato</button>
+    </form>
+    <form method="post" action="/tasks/{{task.id}}/delete">
+      <button class="button danger" type="submit">Elimina</button>
+    </form>
+    <a class="button ghost" href="/tasks">Torna all'elenco</a>
+  </div>
+</div>
+{{> footer}}

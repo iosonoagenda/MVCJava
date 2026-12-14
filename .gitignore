@@ -1,0 +1,7 @@
+# Output di compilazione
+bin/
+bin-test/
+*.class
+
+# File di sistema
+.DS_Store

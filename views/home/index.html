@@ -1,0 +1,30 @@
+{{> header}}
+<section class="hero">
+  <p class="eyebrow">MVC · Java · zero dipendenze</p>
+  <h1>Un framework MVC piccolo, leggibile e completo.</h1>
+  <p class="lead">
+    Server HTTP, routing con parametri, controller annotati, template engine,
+    sessioni, JSON e file statici: tutto dentro il progetto.
+  </p>
+  <p class="muted">Ora: {{now}} · Attività totali: {{total}} · Da completare: {{pending}}</p>
+  <div class="actions">
+    <a class="button" href="/tasks">Gestisci le attività</a>
+    <a class="button ghost" href="/api/tasks">Guarda la JSON API</a>
+  </div>
+</section>
+
+<section class="cards">
+  <article class="card">
+    <h2>Model</h2>
+    <p>Dati e stato dell'applicazione: qui il repository delle attività.</p>
+  </article>
+  <article class="card">
+    <h2>View</h2>
+    <p>Template HTML con un motore che supporta variabili, cicli e partial.</p>
+  </article>
+  <article class="card">
+    <h2>Controller</h2>
+    <p>Metodi annotati che leggono la richiesta e preparano il modello.</p>
+  </article>
+</section>
+{{> footer}}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · TaskFlow</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Task<span>Flow</span></a>
+    <nav>
+      <a href="/tasks">Attività</a>
+      <a href="/api/tasks">API</a>
+    </nav>
+  </header>
+  <main class="container">
+    {{#if flash.success}}<div class="flash success">{{flash.success}}</div>{{/if}}
+    {{#if flash.error}}<div class="flash error">{{flash.error}}</div>{{/if}}

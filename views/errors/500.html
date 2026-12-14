@@ -1,0 +1,9 @@
+{{> header}}
+<section class="error-page">
+  <p class="error-code">{{status}}</p>
+  <h1>Qualcosa è andato storto</h1>
+  <p>{{message}}</p>
+  {{#if error}}<pre class="stack-trace">{{stackTrace}}</pre>{{/if}}
+  <a class="button" href="/">Torna alla home</a>
+</section>
+{{> footer}}

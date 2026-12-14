@@ -1,0 +1,14 @@
+{{> header}}
+<div class="narrow">
+  <h1>Nuova attività</h1>
+  <p class="muted">Il form viene inviato in POST al controller, che salva e reindirizza.</p>
+  <form class="stack" method="post" action="/tasks">
+    <label for="title">Titolo</label>
+    <input id="title" name="title" required maxlength="120" autofocus placeholder="Cosa devi fare?">
+    <div class="actions">
+      <button class="button" type="submit">Crea</button>
+      <a class="button ghost" href="/tasks">Annulla</a>
+    </div>
+  </form>
+</div>
+{{> footer}}

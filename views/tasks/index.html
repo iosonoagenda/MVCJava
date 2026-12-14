@@ -1,0 +1,45 @@
+{{> header}}
+<div class="page-head">
+  <div>
+    <h1>Attività</h1>
+    <p class="muted">{{pending}} da completare · {{tasks.length}} in elenco</p>
+  </div>
+  <a class="button" href="/tasks/new">Nuova attività</a>
+</div>
+
+<form class="search" method="get" action="/tasks">
+  <input type="search" name="q" value="{{q}}" placeholder="Cerca un'attività…">
+  <button class="button ghost" type="submit">Cerca</button>
+</form>
+
+{{#if tasks.length}}
+<table class="tasks">
+  <thead>
+    <tr><th>Stato</th><th>Titolo</th><th>Creata</th><th></th></tr>
+  </thead>
+  <tbody>
+  {{#each tasks}}
+    <tr class="{{#if this.done}}done{{/if}}">
+      <td>
+        <form method="post" action="/tasks/{{this.id}}/toggle">
+          <button class="check {{#if this.done}}checked{{/if}}" type="submit" title="Cambia stato">
+            {{#if this.done}}✓{{else}}·{{/if}}
+          </button>
+        </form>
+      </td>
+      <td><a href="/tasks/{{this.id}}">{{this.title}}</a></td>
+      <td class="muted">{{this.createdAtLabel}}</td>
+      <td class="right">
+        <form method="post" action="/tasks/{{this.id}}/delete"
+              onsubmit="return confirm('Eliminare questa attività?')">
+          <button class="link danger" type="submit">Elimina</button>
+        </form>
+      </td>
+    </tr>
+  {{/each}}
+  </tbody>
+</table>
+{{else}}
+  <p class="empty">Nessuna attività trovata. {{#if q}}Prova a cancellare la ricerca.{{else}}Creane una nuova!{{/if}}</p>
+{{/if}}
+{{> footer}}
